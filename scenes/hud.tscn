@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3 uid="uid://d2ytwc4njwo2d"]
+
+[ext_resource type="Script" path="res://scripts/hud.gd" id="1_12jrg"]
+[ext_resource type="Texture2D" uid="uid://bfrcasgng1h4a" path="res://assests/Untitled-removebg-preview.png" id="2_ljp50"]
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_12jrg")
+heart_texture = ExtResource("2_ljp50")
+heart_size = 80.0
+
+[node name="Hearts" type="HBoxContainer" parent="."]
+theme_override_constants/separation = 8

@@ -1,0 +1,128 @@
+[gd_scene load_steps=10 format=3 uid="uid://cmba1t4ovfrqt"]
+
+[ext_resource type="Script" path="res://levels/level.gd" id="1_iy7us"]
+[ext_resource type="PackedScene" uid="uid://bs802nokvx4j8" path="res://scenes/ball/BlueBall.tscn" id="2_g7vti"]
+[ext_resource type="Texture2D" uid="uid://sbpuy0f8y3f5" path="res://assests/ground/ground3.png" id="3_64eoa"]
+[ext_resource type="PackedScene" uid="uid://bnxt471112omx" path="res://scenes/spike.tscn" id="4_l4jdk"]
+[ext_resource type="PackedScene" uid="uid://ti546iukbou" path="res://scenes/goal.tscn" id="5_86v4y"]
+[ext_resource type="Texture2D" uid="uid://c1uai5a3bguil" path="res://assests/here.png" id="6_7h7kd"]
+[ext_resource type="Texture2D" uid="uid://s00htv7snysx" path="res://assests/up2.png" id="7_026uc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2o55a"]
+size = Vector2(1198.24, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dc18x"]
+size = Vector2(40, 2000)
+
+[node name="Level1" type="Node2D"]
+script = ExtResource("1_iy7us")
+
+[node name="BlueBall" parent="." instance=ExtResource("2_g7vti")]
+position = Vector2(-1533, 300)
+max_hearts = 3
+
+[node name="Camera2D" parent="BlueBall" index="2"]
+position = Vector2(-1, 0)
+limit_left = -1595
+limit_top = -300
+limit_right = 1280
+limit_bottom = 500
+
+[node name="Ground" type="StaticBody2D" parent="."]
+position = Vector2(600, 400)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground"]
+position = Vector2(-2, 2)
+scale = Vector2(1.135, 1.135)
+shape = SubResource("RectangleShape2D_2o55a")
+
+[node name="Sprite2D" type="Sprite2D" parent="Ground"]
+position = Vector2(-470, 60)
+texture = ExtResource("3_64eoa")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Ground"]
+position = Vector2(-214, 60)
+texture = ExtResource("3_64eoa")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Ground"]
+position = Vector2(41, 60)
+texture = ExtResource("3_64eoa")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Ground"]
+position = Vector2(297, 60)
+texture = ExtResource("3_64eoa")
+
+[node name="Sprite2D5" type="Sprite2D" parent="Ground"]
+position = Vector2(553, 60)
+texture = ExtResource("3_64eoa")
+
+[node name="Sprite2D6" type="Sprite2D" parent="Ground"]
+position = Vector2(-557, 60)
+texture = ExtResource("3_64eoa")
+
+[node name="Sprite2D7" type="Sprite2D" parent="Ground"]
+
+[node name="Ground2" type="StaticBody2D" parent="."]
+position = Vector2(-915, 400)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground2"]
+position = Vector2(-2, 2)
+scale = Vector2(1.135, 1.135)
+shape = SubResource("RectangleShape2D_2o55a")
+
+[node name="Sprite2D" type="Sprite2D" parent="Ground2"]
+position = Vector2(-470, 60)
+texture = ExtResource("3_64eoa")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Ground2"]
+position = Vector2(-214, 60)
+texture = ExtResource("3_64eoa")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Ground2"]
+position = Vector2(41, 60)
+texture = ExtResource("3_64eoa")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Ground2"]
+position = Vector2(297, 60)
+texture = ExtResource("3_64eoa")
+
+[node name="Sprite2D5" type="Sprite2D" parent="Ground2"]
+position = Vector2(553, 60)
+texture = ExtResource("3_64eoa")
+
+[node name="Sprite2D6" type="Sprite2D" parent="Ground2"]
+position = Vector2(-557, 60)
+texture = ExtResource("3_64eoa")
+
+[node name="Spike" parent="." instance=ExtResource("4_l4jdk")]
+position = Vector2(400, 370)
+
+[node name="Goal" parent="." instance=ExtResource("5_86v4y")]
+position = Vector2(1263, 351)
+next_level = "res://levels/level_2.tscn"
+
+[node name="EndWall" type="StaticBody2D" parent="."]
+position = Vector2(1302, 99)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EndWall"]
+shape = SubResource("RectangleShape2D_dc18x")
+
+[node name="EndWall2" type="StaticBody2D" parent="."]
+position = Vector2(1302, 99)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EndWall2"]
+position = Vector2(-2923, 77)
+shape = SubResource("RectangleShape2D_dc18x")
+
+[node name="Here" type="Sprite2D" parent="."]
+show_behind_parent = true
+position = Vector2(-1054, 118)
+scale = Vector2(1.4, 1.4)
+texture = ExtResource("6_7h7kd")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+show_behind_parent = true
+position = Vector2(-144, 42)
+texture = ExtResource("7_026uc")
+
+[editable path="BlueBall"]

@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://ti546iukbou"]
+
+[ext_resource type="Script" path="res://scripts/goal.gd" id="1_7xcsx"]
+[ext_resource type="Texture2D" uid="uid://jbui3wdf6udy" path="res://assests/flag.png" id="2_c24tv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6klir"]
+size = Vector2(40, 80)
+
+[node name="Goal" type="Area2D"]
+scale = Vector2(0.695, 0.695)
+script = ExtResource("1_7xcsx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_6klir")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+rotation = 0.16057
+scale = Vector2(0.36, 0.36)
+texture = ExtResource("2_c24tv")

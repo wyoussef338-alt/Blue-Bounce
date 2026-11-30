@@ -1,0 +1,90 @@
+[gd_scene load_steps=4 format=3 uid="uid://cu8cq27u6vgnf"]
+
+[ext_resource type="Texture2D" uid="uid://qmriqrrrja3s" path="res://assests/ball/ball_body.png" id="1_fx31h"]
+[ext_resource type="Script" path="res://scripts/ending.gd" id="1_ojq8d"]
+[ext_resource type="Texture2D" uid="uid://crm1gkk5glpp0" path="res://assests/ball/eye_idle.png" id="2_l6qr4"]
+
+[node name="Ending" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_ojq8d")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(0, 0.164706, 0.239216, 1)
+
+[node name="Ball" type="Control" parent="."]
+custom_minimum_size = Vector2(220, 220)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 125.0
+offset_top = 169.0
+offset_right = 345.0
+offset_bottom = 389.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Body" type="TextureRect" parent="Ball"]
+layout_mode = 0
+offset_right = 150.0
+offset_bottom = 150.0
+texture = ExtResource("1_fx31h")
+
+[node name="Face" type="TextureRect" parent="Ball"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_l6qr4")
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 533.0
+offset_top = 276.0
+offset_right = 571.0
+offset_bottom = 276.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 24
+text = "You did it!"
+
+[node name="Sub" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 393.0
+offset_top = 370.0
+offset_right = 525.0
+offset_bottom = 370.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 24
+text = "Your scars carried you"
+
+[node name="Hint" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 582.0
+offset_top = 421.0
+offset_right = 733.0
+offset_bottom = 421.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 24
+text = "Press Enter to play again"

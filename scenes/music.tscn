@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://bjn0hq6p6ukcv"]
+
+[ext_resource type="AudioStream" uid="uid://dbjuhmmxc758m" path="res://audio/background.wav" id="1_3nxqr"]
+
+[node name="Music" type="AudioStreamPlayer"]
+stream = ExtResource("1_3nxqr")
+volume_db = -10.0
+autoplay = true

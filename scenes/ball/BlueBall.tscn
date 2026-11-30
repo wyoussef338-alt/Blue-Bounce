@@ -1,0 +1,48 @@
+[gd_scene load_steps=11 format=3 uid="uid://bs802nokvx4j8"]
+
+[ext_resource type="Script" path="res://scripts/ball/BlueBall.gd" id="1_ball"]
+[ext_resource type="Texture2D" uid="uid://qmriqrrrja3s" path="res://assests/ball/ball_body.png" id="2_ltl06"]
+[ext_resource type="Texture2D" uid="uid://crm1gkk5glpp0" path="res://assests/ball/eye_idle.png" id="3_3pbto"]
+[ext_resource type="Script" path="res://scripts/eyes.gd" id="4_v0bba"]
+[ext_resource type="Texture2D" uid="uid://jh8l337u4gjm" path="res://assests/ball/jump.png" id="5_7c55b"]
+[ext_resource type="Texture2D" uid="uid://chp8t4cgtfocv" path="res://assests/ball/blink.png" id="6_adtr0"]
+[ext_resource type="Texture2D" uid="uid://byhimtaj7v358" path="res://assests/ball/angry.png" id="7_v2ka5"]
+[ext_resource type="Texture2D" uid="uid://bhjubwmmgcs8m" path="res://assests/ball/cry.png" id="8_ae4ri"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ball"]
+friction = 0.8
+bounce = 0.15
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ball"]
+radius = 16.0
+
+[node name="BlueBall" type="RigidBody2D"]
+physics_material_override = SubResource("PhysicsMaterial_ball")
+can_sleep = false
+continuous_cd = 1
+linear_damp = 0.1
+angular_damp = 1.0
+script = ExtResource("1_ball")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_ball")
+debug_color = Color(0, 0.556863, 0.690196, 0.419608)
+
+[node name="GroundRay" type="RayCast2D" parent="."]
+target_position = Vector2(0, 20)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position_smoothing_enabled = true
+
+[node name="Body" type="Sprite2D" parent="."]
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_ltl06")
+
+[node name="Eyes" type="Sprite2D" parent="."]
+scale = Vector2(0.47, 0.47)
+script = ExtResource("4_v0bba")
+tex_idle = ExtResource("3_3pbto")
+tex_jump = ExtResource("5_7c55b")
+tex_blink = ExtResource("6_adtr0")
+tex_angry = ExtResource("7_v2ka5")
+tex_cry = ExtResource("8_ae4ri")

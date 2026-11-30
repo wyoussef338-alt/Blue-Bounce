@@ -1,0 +1,30 @@
+[gd_scene load_steps=8 format=3 uid="uid://bnxt471112omx"]
+
+[ext_resource type="Script" path="res://scripts/spike.gd" id="1_x8nt8"]
+[ext_resource type="Texture2D" uid="uid://dit3eaie5axet" path="res://assests/triangle/triangle.png" id="2_fi50y"]
+[ext_resource type="Script" path="res://scripts/triangle_face.gd" id="3_crt1n"]
+[ext_resource type="Texture2D" uid="uid://cxe6alyy71qn0" path="res://assests/triangle/angry.png" id="4_3ebp4"]
+[ext_resource type="Texture2D" uid="uid://y8e1b6mi5ati" path="res://assests/triangle/blink.png" id="5_vxwd0"]
+[ext_resource type="Texture2D" uid="uid://ba7xu0bv6x1y2" path="res://assests/triangle/hit.png" id="6_0xm4d"]
+[ext_resource type="Texture2D" uid="uid://c5akddwtyrgho" path="res://assests/triangle/see_you.png" id="7_wmayg"]
+
+[node name="Spike" type="Area2D"]
+script = ExtResource("1_x8nt8")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+scale = Vector2(0.9, 0.9)
+polygon = PackedVector2Array(-20, 11.55, 20, 11.55, 0, -23.09)
+
+[node name="Body" type="Sprite2D" parent="."]
+position = Vector2(0, -5.77)
+scale = Vector2(0.2375, 0.275)
+texture = ExtResource("2_fi50y")
+
+[node name="Face" type="Sprite2D" parent="."]
+position = Vector2(0, 1.8)
+scale = Vector2(0.105, 0.1275)
+script = ExtResource("3_crt1n")
+tex_angry = ExtResource("4_3ebp4")
+tex_blink = ExtResource("5_vxwd0")
+tex_hit = ExtResource("6_0xm4d")
+tex_see_you = ExtResource("7_wmayg")

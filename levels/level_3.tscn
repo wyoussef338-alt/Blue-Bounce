@@ -1,0 +1,128 @@
+[gd_scene load_steps=13 format=3 uid="uid://swi4t8j8idoh"]
+
+[ext_resource type="Script" path="res://levels/level.gd" id="1_sjyk1"]
+[ext_resource type="PackedScene" uid="uid://bs802nokvx4j8" path="res://scenes/ball/BlueBall.tscn" id="2_1eqjk"]
+[ext_resource type="Texture2D" uid="uid://sbpuy0f8y3f5" path="res://assests/ground/ground3.png" id="3_i38ln"]
+[ext_resource type="PackedScene" uid="uid://ti546iukbou" path="res://scenes/goal.tscn" id="5_6q3vr"]
+[ext_resource type="Texture2D" uid="uid://dftsjhkruewu" path="res://assests/up3.png" id="6_qej25"]
+[ext_resource type="Script" path="res://scripts/spike_spawner.gd" id="7_rbgj1"]
+[ext_resource type="PackedScene" uid="uid://bplrt3vk4vdco" path="res://scenes/scar.tscn" id="7_uykax"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s2gie"]
+size = Vector2(975.331, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_anwfm"]
+size = Vector2(239.648, 71.366)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vet4j"]
+size = Vector2(221.146, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_108y8"]
+size = Vector2(143.612, 71.366)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g6mgp"]
+size = Vector2(40, 2000)
+
+[node name="Level1" type="Node2D"]
+position = Vector2(331, 43)
+script = ExtResource("1_sjyk1")
+
+[node name="BlueBall" parent="." instance=ExtResource("2_1eqjk")]
+position = Vector2(-10203, 300)
+max_hearts = 3
+
+[node name="Camera2D" parent="BlueBall" index="2"]
+position = Vector2(8, 0)
+limit_left = -9920
+limit_top = -300
+limit_right = 1755
+limit_bottom = 500
+
+[node name="Ground3" type="StaticBody2D" parent="."]
+position = Vector2(-9560, 400)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground3"]
+position = Vector2(-130.5, 2)
+scale = Vector2(1.135, 1.135)
+shape = SubResource("RectangleShape2D_s2gie")
+
+[node name="Sprite2D" type="Sprite2D" parent="Ground3"]
+position = Vector2(-470, 60)
+texture = ExtResource("3_i38ln")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Ground3"]
+position = Vector2(-214, 60)
+texture = ExtResource("3_i38ln")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Ground3"]
+position = Vector2(41, 60)
+texture = ExtResource("3_i38ln")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Ground3"]
+position = Vector2(297, 60)
+texture = ExtResource("3_i38ln")
+
+[node name="Sprite2D5" type="Sprite2D" parent="Ground3"]
+position = Vector2(604, 58)
+scale = Vector2(0.640625, 1)
+texture = ExtResource("3_i38ln")
+
+[node name="Sprite2D6" type="Sprite2D" parent="Ground3"]
+position = Vector2(-557, 60)
+texture = ExtResource("3_i38ln")
+
+[node name="Ground4" type="StaticBody2D" parent="."]
+position = Vector2(-8101, 400)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground4"]
+position = Vector2(-822.5, -165)
+rotation = 1.5708
+scale = Vector2(1.135, 1.135)
+shape = SubResource("RectangleShape2D_anwfm")
+
+[node name="Sprite2D6" type="Sprite2D" parent="Ground4"]
+position = Vector2(-822, -159.5)
+scale = Vector2(0.351563, 1.74375)
+texture = ExtResource("3_i38ln")
+
+[node name="Ground5" type="StaticBody2D" parent="."]
+position = Vector2(-7738, 400)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground5"]
+position = Vector2(-898.5, -1)
+scale = Vector2(1.135, 1.135)
+shape = SubResource("RectangleShape2D_vet4j")
+
+[node name="Sprite2D6" type="Sprite2D" parent="Ground5"]
+position = Vector2(-897, 57)
+texture = ExtResource("3_i38ln")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Ground5"]
+position = Vector2(-1218.5, 21)
+scale = Vector2(1.135, 1.135)
+shape = SubResource("RectangleShape2D_108y8")
+
+[node name="Goal" parent="." instance=ExtResource("5_6q3vr")]
+position = Vector2(-8631, 354)
+next_level = "res://levels/level_2.tscn"
+
+[node name="EndWall2" type="StaticBody2D" parent="."]
+position = Vector2(-6000, 100)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EndWall2"]
+position = Vector2(-4270, 120)
+shape = SubResource("RectangleShape2D_g6mgp")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+show_behind_parent = true
+position = Vector2(-9785, 154)
+texture = ExtResource("6_qej25")
+
+[node name="SpikeSpawner" type="Node2D" parent="."]
+position = Vector2(-9951, 367)
+script = ExtResource("7_rbgj1")
+
+[node name="Scar" parent="." instance=ExtResource("7_uykax")]
+position = Vector2(-9206, 366)
+
+[editable path="BlueBall"]

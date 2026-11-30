@@ -1,0 +1,112 @@
+[gd_scene load_steps=8 format=3 uid="uid://bqejsl8vo3y8f"]
+
+[ext_resource type="Script" path="res://scripts/too_noob.gd" id="1_b6cks"]
+[ext_resource type="Texture2D" uid="uid://qmriqrrrja3s" path="res://assests/ball/ball_body.png" id="2_qx7ta"]
+[ext_resource type="Texture2D" uid="uid://bhjubwmmgcs8m" path="res://assests/ball/cry.png" id="3_5gop8"]
+[ext_resource type="Texture2D" uid="uid://byhimtaj7v358" path="res://assests/ball/angry.png" id="3_ikqg6"]
+[ext_resource type="AudioStream" uid="uid://54j4lok5miuh" path="res://audio/noob.wav" id="5_6hafk"]
+
+[sub_resource type="Gradient" id="Gradient_1t8kj"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_rcjiu"]
+gradient = SubResource("Gradient_1t8kj")
+width = 512
+height = 512
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="TooNoob" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_b6cks")
+tex_angry = ExtResource("3_ikqg6")
+tex_cry = ExtResource("3_5gop8")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0196078, 0.0196078, 0.0392157, 1)
+
+[node name="Glow" type="TextureRect" parent="."]
+modulate = Color(0.435294, 0.54902, 1, 1)
+layout_mode = 0
+offset_left = 126.0
+offset_top = -250.0
+offset_right = 1026.0
+offset_bottom = 650.0
+scale = Vector2(700, 700)
+texture = SubResource("GradientTexture2D_rcjiu")
+expand_mode = 1
+
+[node name="Ball" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -150.0
+offset_right = 150.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(500, 500)
+
+[node name="Body" type="TextureRect" parent="Ball"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_qx7ta")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Face" type="TextureRect" parent="Ball"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_ikqg6")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Subtitle" type="Label" parent="."]
+layout_mode = 0
+offset_left = 100.0
+offset_top = 480.0
+offset_right = 1052.0
+offset_bottom = 600.001
+theme_override_font_sizes/font_size = 28
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Voice" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_6hafk")
+
+[node name="SkipHint" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -127.0
+offset_top = -23.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "Press Esc to skip"

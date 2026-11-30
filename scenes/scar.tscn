@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3 uid="uid://bplrt3vk4vdco"]
+
+[ext_resource type="Script" path="res://scripts/scar.gd" id="1_2umav"]
+[ext_resource type="Texture2D" uid="uid://detodrpenq8ua" path="res://assests/trampoline.png" id="2_vyoha"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1l75j"]
+size = Vector2(60, 20)
+
+[node name="Scar" type="Area2D"]
+script = ExtResource("1_2umav")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_1l75j")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.435, 0.435)
+texture = ExtResource("2_vyoha")
