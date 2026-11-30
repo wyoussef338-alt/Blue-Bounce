@@ -1,72 +1,34 @@
-# godot-wakatime
+# Bounce Back
 
-Godot plugin for metrics, insights, and time tracking automatically generated from your Godot usage.
+A 2D game platformer built in **Godot Engine** for the browser, created for a game jam. Set in a world where a giant triangle has taken over and turns circles into triangles to fight against you, you play as a circular hero bouncing, dodging , and pushing through themed stages to stop the it.
 
-- [godot-wakatime](#godot-wakatime)
-  - [Dependencies](#dependencies)
-  - [Installation](#installation)
-    - [Activation](#activation)
-  - [Configuration](#configuration)
-  - [Supported Godot \<\> Plugin versions](#supported-godot--plugin-versions)
+## Gameplay & Features
 
+* **Platforming & Trampolines:** Roll and jump across platforms, use yellow trampolines for big bounces, and reach the goal flag at the end of each stage.
+* **Expressive Characters & Enemies:** Both the circular hero and the triangle enemies feature  faces and blinks that react dynamically to actions, spotting you, or getting hit.
+* **Themed Stages & Boss Fight:** Progress through themed stages and face a boss fight at the end.
+* **Special Lose Cutscene:** Losing repeatedly (3 times) unlocks a special cutscene rather than from level 1  retry.
 
-![wakatime_dashboard](https://user-images.githubusercontent.com/1638660/40685625-24ec905a-636b-11e8-8c78-6d1ed833466d.png)
+## Controls
 
+* **Move Left / Right:** `A` / `D` or `Left` / `Right` Arrow Keys
+* **Jump:** `Space`  / `Up` Arrow Key
 
-## Dependencies
+## Inspiration & Handmade Craft
 
-As there is no easy way to unzip files in GDScript, this plugin uses [Ouch!](https://github.com/ouch-org/ouch) to decompress Wakatime CLI right from the Github page.
+* **Childhood Inspiration, Fresh Direction:** Inspired by a game played in childhood,mechanics, and world is absolute different.
+* **100% Handmade Assets, Sound & Music:** All artwork, sound effects, and music are crafted by hand and voice no AI generated assets or audio.
 
-But there is no need to manually download it as the Godot Wakatime plugin automatically downloads, uses and deletes as needed
+## Built With
 
+* **Engine:** Godot Engine 
+* **Artwork & Audio:** Custom handmade 2D assets and manually produced sound effects & music
 
-## Installation
+## Project Structure
 
-The easiest and fastest way is to install directly from Godot's AssetLib
+* `ball/` — Player body and expression sprites
+* `triangle/` — Triangle enemy body and expression sprites
+* `ground/` — Stage ground and platform assets
+* `audio/` — Sound effects and background audio
 
-1. Access Godot's AssetLib inside the engine (`F4` default keybind)
-2. Search for `godot-wakatime` and click on install button
-
-Or, you can manually install the latest version following the next steps
-
-1. Download and extract latest zip file from [**releases**](https://github.com/thomazthz/godot-wakatime/releases).
-2. Copy or move the `wakatime` directory from the extracted zip and put into your project's `addons` directory. Create the `addons` directory at the root of your project if you don't have one.
-
-
-### Activation
-
-- Activate `godot-wakatime` on Plugins tab at menu `Project -> Project Settings -> Plugins`.
-- Enter your Wakatime API Key on the opened prompt.
-- Use Godot script editor for a while and check on https://wakatime.com/api/v1/users/current or https://wakatime.com/dashboard to see your coding activity :)
-
-
-## Configuration
-
-**Godot WakaTime >=1.5.0**
-
-From version 1.5.0 this plugin started to use the global WakaTime config file (`$WAKATIME_HOME/.wakatime.cfg`) which can be opened in the `Project -> Tools -> Wakatime Config File` menu item.
-
-You can enter or replace your API key in the menu item `Project -> Tools -> Wakatime API key`.
-
-More information about the available settings can be found in [wakatime-cli usage page](https://github.com/wakatime/wakatime-cli/blob/develop/USAGE.md)
-
----
-
-**Godot WakaTime < 1.5.0**
-
-In versions prior to 1.5.0 the plugin uses a local configuration file located at `res://addons/wakatime/settings.cfg`.
-
-Some settings are available in the editor bottom panel as soon as the plugin is active
-
-
-
-## Supported Godot <> Plugin versions
-
-|     Godot     | Godot Wakatime |
-| :-----------: | :------------: |
-| 3.3.x - 3.5.x |     v1.4.0     |
-|    >=4.0.x    |     v1.5.0     |
-
-Tested **Windows** and **Linux**.
-
-It has Mac OS support as well, but has not yet been tested.
+The Game at (https://wyoussef338-alt.itch.io/blue-bounce)
